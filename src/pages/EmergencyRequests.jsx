@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { addDoc, collection, getDocs, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../config/firebaseConfig";
+import PageTransition from "../components/PageTransition";
 
 function EmergencyRequests() {
   const [formData, setFormData] = useState({
@@ -69,6 +70,7 @@ function EmergencyRequests() {
   };
 
   return (
+    <PageTransition>
     <div className="request-container">
 
       <h2>Emergency Blood Request</h2>
@@ -173,6 +175,7 @@ function EmergencyRequests() {
       </div>
 
     </div>
+    </PageTransition>
   );
 }
 

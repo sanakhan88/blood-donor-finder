@@ -1,5 +1,7 @@
+import PageTransition from "../components/PageTransition";
 function Contact() {
   return (
+    <PageTransition>
     <div className="contact-container">
 
       <h1>Contact Us</h1>
@@ -47,6 +49,7 @@ function Contact() {
       </div>
 
     </div>
+    </PageTransition>
   );
 }
 

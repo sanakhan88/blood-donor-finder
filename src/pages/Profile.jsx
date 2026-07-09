@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { auth, db } from "../config/firebaseConfig";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
+import PageTransition from "../components/PageTransition";
+
 
 function Profile() {
 
@@ -57,8 +59,8 @@ function Profile() {
       alert(error.message);
     }
   };
-
   return (
+    <PageTransition>
     <div className="profile-container">
 
       <form className="profile-form" onSubmit={updateProfile}>
@@ -176,6 +178,7 @@ function Profile() {
       </form>
 
     </div>
+    </PageTransition>
   );
 }
 

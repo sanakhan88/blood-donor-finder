@@ -1,5 +1,7 @@
+import PageTransition from "../components/PageTransition";
 function About() {
   return (
+    <PageTransition>
     <div className="about-container">
 
       <h1>About Blood Donor Finder ❤️</h1>
@@ -40,6 +42,7 @@ function About() {
       </div>
 
     </div>
+    </PageTransition>
   );
 }
 

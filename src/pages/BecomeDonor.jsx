@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { auth, db } from "../config/firebaseConfig";
 import { doc, setDoc } from "firebase/firestore";
+import PageTransition from "../components/PageTransition";
 
 function BecomeDonor() {
   const [donor, setDonor] = useState({
@@ -44,6 +45,7 @@ function BecomeDonor() {
   };
 
   return (
+    <PageTransition>
     <div className="donor-container">
 
       <form className="donor-form" onSubmit={handleSubmit}>
@@ -159,6 +161,7 @@ function BecomeDonor() {
       </form>
 
     </div>
+    </PageTransition>
   );
 }
 

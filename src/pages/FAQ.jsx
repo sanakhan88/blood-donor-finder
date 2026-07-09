@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PageTransition from "../components/PageTransition";
 
 function FAQ() {
   const [open, setOpen] = useState(null);
@@ -36,6 +37,7 @@ function FAQ() {
   };
 
   return (
+    <PageTransition>
     <div className="faq-container">
 
       <h1>Frequently Asked Questions</h1>
@@ -61,6 +63,7 @@ function FAQ() {
       ))}
 
     </div>
+    </PageTransition>
   );
 }
 

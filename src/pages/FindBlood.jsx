@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../config/firebaseConfig";
 import { Link } from "react-router-dom";
+import PageTransition from "../components/PageTransition";
 
 function FindBlood() {
   const [donors, setDonors] = useState([]);
@@ -10,6 +11,10 @@ function FindBlood() {
   const [bloodGroup, setBloodGroup] = useState("");
   const [city, setCity] = useState("");
   const [area, setArea] = useState("");
+
+  // Pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const donorsPerPage = 5;
 
   useEffect(() => {
     fetchDonors();
@@ -48,9 +53,23 @@ function FindBlood() {
     });
 
     setFilteredDonors(result);
+    setCurrentPage(1);
   };
 
+  // Pagination Logic
+  const indexOfLast = currentPage * donorsPerPage;
+  const indexOfFirst = indexOfLast - donorsPerPage;
+  const currentDonors = filteredDonors.slice(
+    indexOfFirst,
+    indexOfLast
+  );
+
+  const totalPages = Math.ceil(
+    filteredDonors.length / donorsPerPage
+  );
+
   return (
+    <PageTransition>
     <div className="findblood-container">
 
       <h2>Find Blood Donors ❤️</h2>
@@ -94,8 +113,8 @@ function FindBlood() {
 
       <div className="donor-grid">
 
-        {filteredDonors.length > 0 ? (
-          filteredDonors.map((donor) => (
+        {currentDonors.length > 0 ? (
+          currentDonors.map((donor) => (
             <div className="donor-card" key={donor.id}>
 
               <h3>{donor.name}</h3>
@@ -120,7 +139,32 @@ function FindBlood() {
 
       </div>
 
+      {totalPages > 1 && (
+        <div className="pagination">
+
+          <button
+            onClick={() => setCurrentPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+
+          <button
+            onClick={() => setCurrentPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+
+        </div>
+      )}
+
     </div>
+    </PageTransition>
   );
 }
 

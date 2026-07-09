@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PageTransition from "../components/PageTransition";
 import {
   collection,
   getDocs,
@@ -53,6 +54,7 @@ function Admin() {
   };
 
   return (
+    <PageTransition>
     <div className="admin-container">
 
       <h1>Admin Dashboard</h1>
@@ -128,6 +130,7 @@ function Admin() {
       </table>
 
     </div>
+    </PageTransition>
   );
 }
 

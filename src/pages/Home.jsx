@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
-
+import BloodCompatibility from "./BloodCompatibility";
+import PageTransition from "../components/PageTransition";
 function Home() {
   return (
+    <PageTransition>
     <div className="home">
 
       {/* ================= HERO SECTION ================= */}
@@ -180,9 +182,13 @@ function Home() {
 
       </section>
 
-      {/* ================= CALL TO ACTION ================= */}
+{/* ================= BLOOD COMPATIBILITY ================= */}
 
-      <section className="cta">
+<BloodCompatibility />
+
+{/* ================= CALL TO ACTION ================= */}
+
+<section className="cta">
 
         <h2>Become a Hero Today ❤️</h2>
 
@@ -240,6 +246,7 @@ function Home() {
 
 </section>
     </div>
+    </PageTransition>
   );
 }
 

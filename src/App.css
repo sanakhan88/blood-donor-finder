@@ -1773,3 +1773,135 @@ body.dark .testimonial-card span{
 body.dark .testimonial-subtitle{
     color:#ccc;
 }
+
+/* ===============================
+   BLOOD COMPATIBILITY
+================================= */
+
+.compatibility{
+    padding:90px 8%;
+    background:#f8f9fa;
+}
+
+.section-title{
+    text-align:center;
+    color:#b30000;
+    font-size:2.3rem;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.section-subtitle{
+    text-align:center;
+    color:#666;
+    max-width:700px;
+    margin:0 auto 45px;
+    line-height:1.8;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+.compatibility table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.compatibility th{
+    background:#c1121f;
+    color:white;
+    padding:18px;
+    font-size:17px;
+}
+
+.compatibility td{
+    padding:18px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    transition:.3s;
+}
+
+.compatibility tr:hover{
+    background:#fff4f4;
+}
+
+.blood-group{
+    font-size:20px;
+    font-weight:bold;
+    color:#c1121f;
+}
+
+.compatibility tbody tr:last-child td{
+    border-bottom:none;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.section-title{
+    font-size:1.8rem;
+}
+
+.compatibility th,
+.compatibility td{
+
+font-size:14px;
+padding:14px;
+
+}
+
+}
+
+
+.pagination{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    margin:40px 0;
+}
+
+.pagination button{
+    background:#e63946;
+    color:#fff;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.pagination button:hover{
+    background:#c1121f;
+}
+
+.pagination button:disabled{
+    background:#999;
+    cursor:not-allowed;
+}
+
+.pagination span{
+    font-weight:600;
+    color:#333;
+}
+
+.dashboard-btn{
+  background:#e63946;
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+  transition:.3s;
+}
+
+.dashboard-btn:hover{
+  background:#c1121f;
+}

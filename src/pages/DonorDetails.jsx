@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../config/firebaseConfig";
+import PageTransition from "../components/PageTransition";
 function DonorDetails() {
   const { id } = useParams();
 
@@ -35,6 +36,7 @@ function DonorDetails() {
   }
 
   return (
+    <PageTransition>
     <div className="details-container">
 
       <div className="details-card">
@@ -117,6 +119,7 @@ function DonorDetails() {
       </div>
 
     </div>
+    </PageTransition>
   );
 }
 

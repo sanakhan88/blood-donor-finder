@@ -3,6 +3,8 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { db, auth } from "../config/firebaseConfig";
 import { useNavigate, Link } from "react-router-dom";
+import PageTransition from "../components/PageTransition";
+
 
 function Register() {
   const navigate = useNavigate();
@@ -67,6 +69,7 @@ function Register() {
   };
 
   return (
+    <PageTransition>
     <div className="register-container">
       <form className="register-form" onSubmit={handleRegister}>
 
@@ -116,6 +119,7 @@ function Register() {
 
       </form>
     </div>
+    </PageTransition>
   );
 }
 

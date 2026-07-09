@@ -2,6 +2,8 @@ import { useState } from "react";
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { Link, useNavigate } from "react-router-dom";
 import { auth } from "../config/firebaseConfig";
+import PageTransition from "../components/PageTransition";
+
 function Login() {
   const navigate = useNavigate();
 
@@ -45,6 +47,7 @@ function Login() {
   };
 
   return (
+    <PageTransition>
     <div className="login-container">
 
       <form className="login-form" onSubmit={handleLogin}>
@@ -84,6 +87,7 @@ function Login() {
       </form>
 
     </div>
+    </PageTransition>
   );
 }
 
